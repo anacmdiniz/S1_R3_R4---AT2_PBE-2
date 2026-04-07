@@ -4,13 +4,13 @@ import routes from './routes/routes.js';
 
 const app = express();
 
-// Middleware para JSON
+// json
 app.use(express.json());
 
-// Rotas
+// rotas
 app.use('/', routes);
 
-// Inicializa servidor
+// inicializa servidor
 app.listen(process.env.SERVER_PORT, () => {
     console.log(`Servidor rodando em http://localhost:${process.env.SERVER_PORT}`);
 });

@@ -1,3 +1,4 @@
+import { Produto } from "../models/Produto.js";
 import produtoRepository from "../repositories/produtoRepository.js";
 
 const produtoController = {
@@ -28,17 +29,18 @@ const produtoController = {
     atualizar: async (req, res) => {
         try {
             const idProduto = req.params.id;
-            const { nome, valor, id, caminhoImagem } = req.body;
+            const { nome, valor, id } = req.body;
+            const caminhoImagem = req.file ? req.file.path : undefined;
 
-            const produto = {
-                idProduto,
+            const produto = Produto.alterar({
+                id,
                 nome,
                 valor,
-                id,
                 caminhoImagem
-            };
+            }, idProduto);
 
             const result = await produtoRepository.editar(produto);
+
             res.status(200).json({ message: "Produto atualizado com sucesso", result });
         } catch (error) {
             console.log(error);
@@ -48,7 +50,7 @@ const produtoController = {
 
     excluir: async (req, res) => {
         try {
-            const idProduto = req.params.id;
+            const idProduto = req.params.idProduto;
             const result = await produtoRepository.deletar(idProduto);
             res.status(200).json({ message: "Produto deletado com sucesso", result });
         } catch (error) {

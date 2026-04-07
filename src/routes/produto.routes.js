@@ -7,11 +7,11 @@ const produtoRoutes = Router();
 // Criar produto com imagem
 produtoRoutes.post('/', uploadImage, produtoController.inserir);
 
-// Atualizar produto (sem upload de imagem)
-produtoRoutes.put('/:id', uploadImage, produtoController.atualizar);
+// Atualizar produto
+produtoRoutes.put('/:idProduto', uploadImage, produtoController.atualizar);
 
 // Deletar produto
-produtoRoutes.delete('/:id', produtoController.excluir);
+produtoRoutes.delete('/:idProduto', produtoController.excluir);
 
 // Selecionar todos os produtos
 produtoRoutes.get('/', produtoController.selecionar);

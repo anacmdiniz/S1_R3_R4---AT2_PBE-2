@@ -17,24 +17,15 @@ const categoriaController = {
     },
     editar: async (req, res) => {
         try {
-            const idProduto = req.params.id;
-            const { nome, valor, id } = req.body;
+            const id = req.params.id;
+            const { nome, descricao} = req.body;
 
-            let caminhoImagem = req.body.caminhoImagem;
+            const categoria = Categoria.alterar({nome, descricao}, id)
 
-            // se enviar nova imagem
-            if (req.file) {
-                caminhoImagem = req.file.path;
-            }
-
-            const produto = {
-                idProduto, nome, valor, id, caminhoImagem
-            };
-
-            const result = await produtoRepository.editar(produto);
+            const result = await categoriaRepository.editar(categoria);
 
             res.status(200).json({
-                message: "Produto atualizado com sucesso",
+                message: "Categoria atualizada com sucesso",
                 result
             });
 

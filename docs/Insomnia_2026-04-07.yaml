@@ -1,0 +1,275 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: aula demo 02
+meta:
+  id: wrk_63bd148390c845ecb69692c48f0dcc8c
+  created: 1774964078373
+  modified: 1774964078373
+  description: ""
+collection:
+  - url: localhost:8000/categorias
+    name: inserirCategoria
+    meta:
+      id: req_3801a59a55df4ee2a5b421e85bf984c0
+      created: 1774964089801
+      modified: 1775559232159
+      isPrivate: false
+      description: ""
+      sortKey: -1774964120768
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"nome": "escola",
+        	"descricao": "materiais escolares"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/categorias
+    name: listarCategoria
+    meta:
+      id: req_904466dc6ba244228f918c15b9494eef
+      created: 1774964151735
+      modified: 1774975192825
+      isPrivate: false
+      description: ""
+      sortKey: -1774964151735
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/categorias/1
+    name: deletarCategoria
+    meta:
+      id: req_0cc2cff16ad3427ba56da782298ba913
+      created: 1774964661927
+      modified: 1774975183578
+      isPrivate: false
+      description: ""
+      sortKey: -1774964661927
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/categorias/3
+    name: alterarCategoria
+    meta:
+      id: req_1d91d686acc74990a30c13a96e7d9260
+      created: 1774964832898
+      modified: 1775560618794
+      isPrivate: false
+      description: ""
+      sortKey: -1774964832898
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"nome": "material",
+        	"descricao": "materiais escolares"}
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/produtos
+    name: inserirProduto
+    meta:
+      id: req_fb84bae1a5cf4483a075407a32c63c11
+      created: 1774975242306
+      modified: 1775559316614
+      isPrivate: false
+      description: ""
+      sortKey: -1773750557899
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: nome
+          value: lápis
+          description: ""
+          disabled: false
+          multiline: false
+          type: text
+        - name: valor
+          value: "8"
+          description: ""
+          disabled: false
+          multiline: false
+          type: text
+        - name: id
+          value: "3"
+          description: ""
+          disabled: false
+          multiline: false
+          type: text
+        - name: image
+          value: ""
+          description: ""
+          disabled: false
+          fileName: C:\Users\47679857814\Downloads\lapis.jpg
+          type: file
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/produtos
+    name: listarProduto
+    meta:
+      id: req_0b220df701d146e7befc1157e83b960c
+      created: 1774975255342
+      modified: 1774982899507
+      isPrivate: false
+      description: ""
+      sortKey: -1774964136251.5
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/produtos/2
+    name: deletarProduto
+    meta:
+      id: req_595b1b7886854c3892fbbd4012700b58
+      created: 1774975265984
+      modified: 1775560541544
+      isPrivate: false
+      description: ""
+      sortKey: -1774964406831
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8000/produtos/2
+    name: alterarProduto
+    meta:
+      id: req_dcaca25a3c804ae08a60efc937b452af
+      created: 1774975275686
+      modified: 1775562257334
+      isPrivate: false
+      description: ""
+      sortKey: -1774964747412.5
+    method: PUT
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: nome
+          value: colher
+          description: ""
+          disabled: false
+        - name: valor
+          value: "10"
+          description: ""
+          disabled: false
+        - name: id
+          value: "2"
+          description: ""
+          disabled: false
+        - name: image
+          value: ""
+          description: ""
+          disabled: false
+          fileName: C:\Users\47679857814\Downloads\colher.jpg
+          type: file
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+      - name: User-Agent
+        value: insomnia/12.4.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_b49aced86933ff00b60481baff4c57e16960936d
+    created: 1774964078399
+    modified: 1774964078399
+environments:
+  name: Base Environment
+  meta:
+    id: env_b49aced86933ff00b60481baff4c57e16960936d
+    created: 1774964078387
+    modified: 1774964078387
+    isPrivate: false
